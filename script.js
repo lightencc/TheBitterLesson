@@ -85,8 +85,8 @@
       ]
     },
     {
-      title: "SILICON VALLEY AI ENGINEERING MANTRAS",
-      author: "AI Builders - Curated Field Notes",
+      title: "AI ENGINEERING COMMON WISDOM",
+      author: "Human Collective Practice - Curated Field Notes",
       quotes: [
         "SHIP SMALL, MEASURE HARD, ITERATE FAST.",
         "WORKING SOFTWARE BEATS PERFECT SLIDES.",
@@ -171,7 +171,7 @@
       hudTitle.textContent = featured.title;
     }
     if (hudAuthor) {
-      hudAuthor.textContent = `${featured.author} - ${featured.quotes.length} proverbs`;
+      hudAuthor.textContent = featured.author;
     }
   };
 

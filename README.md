@@ -1,11 +1,30 @@
 # The Bitter Lesson Matrix Rain
 
-A fullscreen Matrix-style code rain page powered by key quotes from Rich Sutton's *The Bitter Lesson*, optimized for large-screen display.
+A fullscreen Matrix-style code rain page for large displays, using mixed AI engineering proverbs and rotating header themes.
+
+## Live Demo
+- https://lightencc.github.io/TheBitterLesson/
+
+## Features
+- Fullscreen Canvas Matrix rain, optimized for big screens.
+- Mixed proverb pools from multiple collections.
+- Header `title + author` auto-rotates every 15 minutes.
+- Manual header switch with key `N`.
+- Minimum proverb density enforced: at least 30 columns per screen.
+- Slower cinematic rain speed for display walls.
+
+## Proverbs Source
+Current setup contains 3 collections and 99 candidate lines in total:
+- `THE BITTER LESSON` (Rich Sutton)
+- `SCALING LAWS PLAYBOOK` (curated aphorisms)
+- `AI ENGINEERING COMMON WISDOM` (curated field notes)
+
+Full candidate list is documented in:
+- `PROVERBS_CANDIDATES.md`
 
 ## Reference Implementation
-- High-star Matrix web implementation on GitHub (searched with `matrix code rain javascript`):
-  - https://github.com/Rezmason/matrix (about 3.7k+ stars, checked on 2026-02-23)
-- This project follows the classic Canvas digital rain approach, but replaces glyph content with *The Bitter Lesson* quotes.
+- Matrix web reference: https://github.com/Rezmason/matrix
+- This project follows classic Canvas rain mechanics and customizes text/content behavior for proverb streaming.
 
 ## Run Locally
 ```bash
@@ -13,15 +32,17 @@ cd /Users/lightencc/Documents/Developer/Projects/TheBitterLesson
 python3 -m http.server 8080
 ```
 
-Open in browser:
+Open:
 - http://localhost:8080
 
-## Fullscreen Controls (Large Display)
-- The first click attempts to enter fullscreen mode.
-- Press `F` or double-click to toggle fullscreen.
-- Press `Esc` to exit fullscreen.
+## Controls
+- First click: attempt fullscreen.
+- `F` or double-click: toggle fullscreen.
+- `N`: switch to next header collection immediately.
+- `Esc`: exit fullscreen.
 
-## Files
-- `index.html`: page structure
-- `styles.css`: fullscreen styles, scanline overlay, and HUD
-- `script.js`: Matrix rain animation (character source: quotes from *The Bitter Lesson*)
+## Project Files
+- `index.html`: page structure and HUD markup
+- `styles.css`: fullscreen styling, scanline overlay, HUD look
+- `script.js`: rain engine, proverb pools, header rotation logic
+- `PROVERBS_CANDIDATES.md`: all candidate proverb lines
