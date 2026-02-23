@@ -1,0 +1,103 @@
+:root {
+  --bg: #000000;
+  --glow: #29ff85;
+  --accent: #9cf9be;
+  --hud-bg: rgba(2, 20, 10, 0.55);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: "JetBrains Mono", "Fira Code", Menlo, Monaco, Consolas, monospace;
+}
+
+body {
+  position: relative;
+}
+
+#matrix {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  display: block;
+  background: var(--bg);
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.48) 100%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.18;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(63, 255, 138, 0.08) 0,
+    rgba(63, 255, 138, 0.08) 1px,
+    rgba(0, 0, 0, 0) 1px,
+    rgba(0, 0, 0, 0) 3px
+  );
+  mix-blend-mode: screen;
+}
+
+.hud {
+  position: fixed;
+  top: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.58rem 0.95rem;
+  border: 1px solid rgba(110, 255, 170, 0.28);
+  background: var(--hud-bg);
+  backdrop-filter: blur(3px);
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(41, 255, 133, 0.35);
+}
+
+.hud .title {
+  font-size: 0.85rem;
+  letter-spacing: 0.11em;
+  font-weight: 700;
+}
+
+.hud .author {
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  opacity: 0.92;
+}
+
+@media (max-width: 800px) {
+  .hud {
+    left: 50%;
+    top: 0.7rem;
+    padding: 0.45rem 0.7rem;
+  }
+
+  .hud .title {
+    font-size: 0.72rem;
+  }
+
+  .hud .author {
+    font-size: 0.64rem;
+  }
+}
